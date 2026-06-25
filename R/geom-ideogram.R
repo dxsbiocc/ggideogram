@@ -98,7 +98,7 @@ GeomIdeogram <- ggproto("GeomIdeogram", Geom,
                                           radius = unit(.1, 'npc'),
                                           chrom.col = NULL, chrom.lwd = NULL, chrom.lty = NULL,
                                           lineend = "butt", linejoin = "mitre") {
-                        data <- ggplot2:::check_linewidth(data, ggplot2:::snake_class(self))
+                        if (!is.null(data$size) && is.null(data$linewidth)) data$linewidth <- data$size
                         if (!coord$is_linear()) {
                             cli::cli_warning("Ideogram geom expects linear x and y scales")
                         } else {
